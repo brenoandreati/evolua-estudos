@@ -6,6 +6,9 @@ precisa fazer hoje, o que está perto de vencer, o que está atrasado e quanto d
 
 Publicado em **https://evolua-meus-estudos.pages.dev**.
 
+> Este repositório também traz o **Nosso Cantinho**, um app separado de tarefas da casa, na pasta
+> [`nosso-cantinho/`](nosso-cantinho/README.md).
+
 ## Como funciona
 
 | Parte | Tecnologia |

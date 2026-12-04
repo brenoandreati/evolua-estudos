@@ -1,0 +1,16 @@
+# Configuração da Cloudflare Pages (site + funções do servidor + banco D1).
+name = "nosso-cantinho"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-10-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nosso-cantinho"
+# Troque pelo id mostrado em `npx wrangler d1 create nosso-cantinho` (veja o README).
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# As senhas ficam fora do código, como segredos da Cloudflare:
+#   npx wrangler pages secret put SENHA_ROBERTO
+#   npx wrangler pages secret put SENHA_TAMIRES
+# Para testar no computador, crie o arquivo .dev.vars (veja .dev.vars.example).

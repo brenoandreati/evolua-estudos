@@ -1,0 +1,9 @@
+{
+  "name": "Nosso Cantinho",
+  "short_name": "Cantinho",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F1E9",
+  "theme_color": "#F6F1E9",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

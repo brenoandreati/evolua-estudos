@@ -1,0 +1,32 @@
+{
+  "name": "nosso-cantinho",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Nosso Cantinho — tarefas da casa do Roberto e da Tamires, num lugar só.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "dev:api": "npm run build && wrangler d1 migrations apply nosso-cantinho --local --persist-to .wrangler/local && wrangler pages dev --port 8789 --persist-to .wrangler/local",
+    "db:migrate": "wrangler d1 migrations apply nosso-cantinho --remote",
+    "deploy": "npm run build && wrangler pages deploy --branch main"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261019.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "~5.8.3",
+    "vite": "^6.4.0",
+    "vitest": "^3.2.7",
+    "wrangler": "^4.151.3"
+  },
+  "dependencies": {
+    "@fontsource-variable/nunito": "^5.2.0",
+    "lucide-react": "^1.60.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
