@@ -11,13 +11,16 @@
     "test": "vitest run",
     "dev:api": "npm run build && wrangler d1 migrations apply nosso-cantinho --local --persist-to .wrangler/local && wrangler pages dev --port 8789 --persist-to .wrangler/local",
     "db:migrate": "wrangler d1 migrations apply nosso-cantinho --remote",
-    "deploy": "npm run build && wrangler pages deploy --branch main"
+    "deploy": "npm run build && wrangler pages deploy --branch main",
+    "empacotar": "npm run build && node scripts/embutir.mjs && esbuild worker/index.ts --bundle --format=esm --platform=neutral --minify --outfile=.publicar/_worker.js",
+    "publicar": "npm run empacotar && node scripts/publicar.mjs"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261019.1",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^4.7.0",
+    "esbuild": "^0.28.2",
     "typescript": "~5.8.3",
     "vite": "^6.4.0",
     "vitest": "^3.2.7",

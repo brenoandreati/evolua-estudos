@@ -15,6 +15,6 @@
     "noUnusedParameters": true,
     "types": ["@cloudflare/workers-types"]
   },
-  "include": ["functions", "server", "shared"],
+  "include": ["functions", "server", "shared", "worker"],
   "exclude": ["server/**/*.test.ts"]
 }

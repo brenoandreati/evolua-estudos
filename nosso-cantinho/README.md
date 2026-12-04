@@ -1,5 +1,7 @@
 # Nosso Cantinho ❤️
 
+No ar em **https://nosso-cantinho-e85.pages.dev**.
+
 As tarefas da casa do **Roberto** e da **Tamires** num lugar só, sem precisar ficar trocando mensagem no WhatsApp.
 Funciona no celular e no computador. Os dois veem as mesmas tarefas, e o que um muda aparece para o outro em
 poucos segundos.
@@ -33,7 +35,23 @@ poucos segundos.
 As senhas ficam como **segredos** na Cloudflare, nunca no código. A sessão é um cookie `HttpOnly`, e no banco
 fica só o hash dele. Depois de 10 senhas erradas em 15 minutos, aquele usuário fica bloqueado por 15 minutos.
 
-## Publicar (uma vez só)
+## Publicar uma nova versão
+
+```bash
+cd nosso-cantinho
+export CLOUDFLARE_ACCOUNT_ID=c7692f549ea764de8cb3822715354691
+export CLOUDFLARE_API_TOKEN=...      # token com Cloudflare Pages: Editar e D1: Editar
+npm run publicar
+```
+
+`npm run publicar` gera o site, embute os arquivos num único `_worker.js` (`worker/index.ts`) e envia esse
+arquivo para o projeto `nosso-cantinho` da Cloudflare Pages. O banco D1 (`nosso-cantinho`) e as senhas já
+estão ligados ao projeto. Se uma tabela nova for criada em `migrations/`, rode antes `npm run db:migrate`.
+
+**Trocar uma senha:** no painel da Cloudflare, abra **Workers e Pages → nosso-cantinho → Configurações →
+Variáveis e segredos**, edite `SENHA_ROBERTO` ou `SENHA_TAMIRES` e depois rode `npm run publicar`.
+
+## Publicar do zero (em outra conta)
 
 Precisa de Node.js 20+ e de uma conta gratuita na Cloudflare.
 

@@ -6,8 +6,7 @@ compatibility_date = "2026-10-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "nosso-cantinho"
-# Troque pelo id mostrado em `npx wrangler d1 create nosso-cantinho` (veja o README).
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "b1887529-6bca-4a6d-8f89-33f4bdefeff3"
 migrations_dir = "migrations"
 
 # As senhas ficam fora do código, como segredos da Cloudflare:
