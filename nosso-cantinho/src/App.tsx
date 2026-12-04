@@ -1,25 +1,24 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { Usuario } from '../shared/model';
 import { api } from './api';
 import { Login } from './Login';
 import { Painel } from './Painel';
 
 export function App() {
-  const [usuario, setUsuario] = useState<Usuario | null | 'carregando'>('carregando');
+  const [estado, setEstado] = useState<'carregando' | 'fora' | 'dentro'>('carregando');
 
   useEffect(() => {
     api.eu().then(
-      (r) => setUsuario(r.usuario),
-      () => setUsuario(null),
+      () => setEstado('dentro'),
+      () => setEstado('fora'),
     );
   }, []);
 
-  const perderSessao = useCallback(() => setUsuario(null), []);
+  const perderSessao = useCallback(() => setEstado('fora'), []);
   const sair = useCallback(() => {
-    void api.sair().finally(() => setUsuario(null));
+    void api.sair().finally(() => setEstado('fora'));
   }, []);
 
-  if (usuario === 'carregando') return <div className="abrindo" aria-label="Carregando" />;
-  if (!usuario) return <Login aoEntrar={setUsuario} />;
-  return <Painel key={usuario} usuario={usuario} aoSair={sair} aoPerderSessao={perderSessao} />;
+  if (estado === 'carregando') return <div className="abrindo" aria-label="Carregando" />;
+  if (estado === 'fora') return <Login aoEntrar={() => setEstado('dentro')} />;
+  return <Painel aoSair={sair} aoPerderSessao={perderSessao} />;
 }

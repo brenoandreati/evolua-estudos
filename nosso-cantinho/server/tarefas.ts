@@ -1,4 +1,4 @@
-import type { Tarefa, Usuario } from '../shared/model';
+import { autorDe, type Tarefa, type Usuario } from '../shared/model';
 import type { Env } from './env';
 
 interface Linha {
@@ -26,12 +26,12 @@ export function deLinha(l: Linha): Tarefa {
     vencimento: l.vencimento,
     prioridade: l.prioridade as Tarefa['prioridade'],
     status: l.status as Tarefa['status'],
-    criadaPor: l.criada_por as Usuario,
+    criadaPor: autorDe(l.criada_por),
     criadaEm: l.criada_em,
     alteradaEm: l.alterada_em,
-    alteradaPor: l.alterada_por as Usuario,
+    alteradaPor: autorDe(l.alterada_por),
     concluidaEm: l.concluida_em,
-    concluidaPor: l.concluida_por as Usuario | null,
+    concluidaPor: autorDe(l.concluida_por),
   };
 }
 

@@ -1,6 +1,6 @@
 import type { Rota } from '../../server/env';
 import { erro } from '../../server/http';
-import { usuarioDaSessao } from '../../server/sessao';
+import { sessaoValida } from '../../server/sessao';
 
 const PUBLICAS = new Set(['/api/login', '/api/logout']);
 
@@ -16,9 +16,7 @@ export const onRequest: Rota = async (context) => {
 
   try {
     if (!PUBLICAS.has(url.pathname)) {
-      const usuario = await usuarioDaSessao(env, request, Date.now());
-      if (!usuario) return erro('Entre para continuar.', 401);
-      context.data.usuario = usuario;
+      if (!(await sessaoValida(env, request, Date.now()))) return erro('Entre para continuar.', 401);
     }
     return await context.next();
   } catch (e) {

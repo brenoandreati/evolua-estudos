@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { DadosTarefa, Status, Tarefa, Usuario } from '../shared/model';
 import { api, ErroApi } from './api';
+import { lembrarQuemSouEu, quemSouEu } from './quemSouEu';
 
 const INTERVALO_MS = 3000;
 
@@ -11,7 +12,7 @@ export type Conexao = 'ok' | 'sem-conexao';
  * pergunta ao servidor se algo mudou e, se mudou, traz a lista nova. As alterações feitas aqui
  * aparecem na hora (antes mesmo de o servidor responder).
  */
-export function useTarefas(usuario: Usuario, aoPerderSessao: () => void, avisar: (msg: string) => void) {
+export function useTarefas(aoPerderSessao: () => void, avisar: (msg: string) => void) {
   const [tarefas, setTarefas] = useState<Tarefa[] | null>(null);
   const [conexao, setConexao] = useState<Conexao>('ok');
   const versao = useRef<number | null>(null);
@@ -84,28 +85,29 @@ export function useTarefas(usuario: Usuario, aoPerderSessao: () => void, avisar:
   const agora = () => new Date().toISOString();
 
   const criar = useCallback(
-    (dados: DadosTarefa) => {
+    (dados: DadosTarefa, autor: Usuario) => {
+      lembrarQuemSouEu(autor);
       const provisoria: Tarefa = {
         ...dados,
         id: `nova-${Math.random().toString(36).slice(2)}`,
         status: 'pendente',
-        criadaPor: usuario,
+        criadaPor: autor,
         criadaEm: agora(),
         alteradaEm: agora(),
-        alteradaPor: usuario,
+        alteradaPor: autor,
         concluidaEm: null,
         concluidaPor: null,
       };
-      return executar((l) => [provisoria, ...l], () => api.criar(dados));
+      return executar((l) => [provisoria, ...l], () => api.criar(dados, autor));
     },
-    [executar, usuario],
+    [executar],
   );
 
   const editar = useCallback(
     (id: string, dados: DadosTarefa) =>
       executar(
         (l) => l.map((t) => (t.id === id ? { ...t, ...dados } : t)),
-        () => api.alterar(id, dados),
+        () => api.alterar(id, { ...dados, autor: quemSouEu() }),
       ),
     [executar],
   );
@@ -120,13 +122,13 @@ export function useTarefas(usuario: Usuario, aoPerderSessao: () => void, avisar:
                   ...t,
                   status,
                   concluidaEm: status === 'concluida' ? agora() : null,
-                  concluidaPor: status === 'concluida' ? usuario : null,
+                  concluidaPor: status === 'concluida' ? quemSouEu() : null,
                 }
               : t,
           ),
-        () => api.alterar(id, { status }),
+        () => api.alterar(id, { status, autor: quemSouEu() }),
       ),
-    [executar, usuario],
+    [executar],
   );
 
   const excluir = useCallback(

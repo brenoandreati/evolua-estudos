@@ -1,19 +1,21 @@
 import { useState, type FormEvent } from 'react';
 import { LIMITE_DESCRICAO, LIMITE_TITULO, PRIORIDADES, USUARIOS, validarDados, type DadosTarefa, type Tarefa, type Usuario } from '../shared/model';
 import { NOME_PRIORIDADE } from './dominio';
+import { quemSouEu } from './quemSouEu';
 import { Avatar, Modal } from './ui';
 
 interface Props {
   tarefa?: Tarefa;
-  responsavelInicial: Usuario;
-  aoSalvar: (dados: DadosTarefa) => void;
+  responsavelInicial: Usuario | null;
+  aoSalvar: (dados: DadosTarefa, autor: Usuario) => void;
   aoFechar: () => void;
 }
 
 export function TarefaForm({ tarefa, responsavelInicial, aoSalvar, aoFechar }: Props) {
   const [titulo, setTitulo] = useState(tarefa?.titulo ?? '');
   const [descricao, setDescricao] = useState(tarefa?.descricao ?? '');
-  const [responsavel, setResponsavel] = useState<Usuario>(tarefa?.responsavel ?? responsavelInicial);
+  const [autor, setAutor] = useState<Usuario | null>(quemSouEu);
+  const [responsavel, setResponsavel] = useState<Usuario | null>(tarefa?.responsavel ?? responsavelInicial ?? quemSouEu());
   const [vencimento, setVencimento] = useState(tarefa?.vencimento ?? '');
   const [prioridade, setPrioridade] = useState(tarefa?.prioridade ?? 'media');
   const [erro, setErro] = useState('');
@@ -22,7 +24,8 @@ export function TarefaForm({ tarefa, responsavelInicial, aoSalvar, aoFechar }: P
     e.preventDefault();
     const r = validarDados({ titulo, descricao, responsavel, vencimento, prioridade });
     if (!r.ok) return setErro(r.erro);
-    aoSalvar(r.valor as DadosTarefa);
+    if (!tarefa && !autor) return setErro('Diga quem está cadastrando: Roberto ou Tamires.');
+    aoSalvar(r.valor as DadosTarefa, (autor ?? tarefa?.criadaPor ?? r.valor.responsavel)!);
   }
 
   return (
@@ -69,6 +72,19 @@ export function TarefaForm({ tarefa, responsavelInicial, aoSalvar, aoFechar }: P
             ))}
           </div>
         </fieldset>
+
+        {!tarefa && (
+          <fieldset className="campo">
+            <legend>Quem está cadastrando?</legend>
+            <div className="opcoes">
+              {USUARIOS.map((u) => (
+                <button key={u} type="button" className={`opcao ${autor === u ? 'ativo' : ''}`} aria-pressed={autor === u} onClick={() => setAutor(u)}>
+                  <Avatar nome={u} tamanho="p" /> {u}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+        )}
 
         <fieldset className="campo">
           <legend>Prioridade</legend>

@@ -61,9 +61,11 @@ export function TarefaCard({ tarefa: t, hoje, aoMudarStatus, aoEditar, aoExcluir
           <span className={`etiqueta prio-${t.prioridade}`}>
             <Flag size={14} /> {NOME_PRIORIDADE[t.prioridade]}
           </span>
-          <span className="etiqueta suave" title="Quem cadastrou">
-            <UserPen size={14} /> por {t.criadaPor}
-          </span>
+          {t.criadaPor && (
+            <span className="etiqueta suave" title="Quem cadastrou">
+              <UserPen size={14} /> por {t.criadaPor}
+            </span>
+          )}
         </div>
 
         {concluida ? (

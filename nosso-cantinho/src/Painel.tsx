@@ -20,12 +20,12 @@ function useHoje(): string {
 
 const CONCLUIDAS_VISIVEIS = 6;
 
-export function Painel({ usuario, aoSair, aoPerderSessao }: { usuario: Usuario; aoSair: () => void; aoPerderSessao: () => void }) {
+export function Painel({ aoSair, aoPerderSessao }: { aoSair: () => void; aoPerderSessao: () => void }) {
   const hoje = useHoje();
   const [aviso, setAviso] = useState<Aviso | null>(null);
   const avisar = useCallback((texto: string, acao?: Aviso['acao']) => setAviso({ id: Date.now(), texto, acao }), []);
   const fecharAviso = useCallback(() => setAviso(null), []);
-  const { tarefas, conexao, criar, editar, mudarStatus, excluir } = useTarefas(usuario, aoPerderSessao, avisar);
+  const { tarefas, conexao, criar, editar, mudarStatus, excluir } = useTarefas(aoPerderSessao, avisar);
 
   const [aba, setAba] = useState<Aba>('geral');
   const [filtroStatus, setFiltroStatus] = useState<FiltroStatus>('todas');
@@ -55,11 +55,11 @@ export function Painel({ usuario, aoSair, aoPerderSessao }: { usuario: Usuario; 
     if (status === 'concluida') avisar(`“${t.titulo}” concluída 🎉`, { rotulo: 'Desfazer', executar: () => void mudarStatus(t.id, anterior) });
   }
 
-  function aoSalvar(dados: DadosTarefa) {
+  function aoSalvar(dados: DadosTarefa, autor: Usuario) {
     const editando = formulario?.tarefa;
     setFormulario(null);
     if (editando) void editar(editando.id, dados).then((ok) => ok && avisar('Tarefa atualizada.'));
-    else void criar(dados).then((ok) => ok && avisar(`Tarefa adicionada para ${dados.responsavel}.`));
+    else void criar(dados, autor).then((ok) => ok && avisar(`Tarefa adicionada para ${dados.responsavel}.`));
   }
 
   const card = (t: Tarefa) => (
@@ -77,7 +77,7 @@ export function Painel({ usuario, aoSair, aoPerderSessao }: { usuario: Usuario; 
             <div>
               <h1>Nosso Cantinho</h1>
               <p>
-                {saudacao()}, {usuario} <Heart size={12} className="coracao" fill="currentColor" />
+                {saudacao()}, Roberto e Tamires <Heart size={12} className="coracao" fill="currentColor" />
               </p>
             </div>
           </div>
@@ -186,7 +186,7 @@ export function Painel({ usuario, aoSair, aoPerderSessao }: { usuario: Usuario; 
       </button>
 
       {formulario && (
-        <TarefaForm tarefa={formulario.tarefa} responsavelInicial={aba === 'geral' ? usuario : aba} aoSalvar={aoSalvar} aoFechar={() => setFormulario(null)} />
+        <TarefaForm tarefa={formulario.tarefa} responsavelInicial={aba === 'geral' ? null : aba} aoSalvar={aoSalvar} aoFechar={() => setFormulario(null)} />
       )}
 
       {excluindo && (

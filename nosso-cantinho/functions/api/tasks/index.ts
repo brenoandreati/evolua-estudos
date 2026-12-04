@@ -1,4 +1,4 @@
-import { validarDados, type DadosTarefa } from '../../../shared/model';
+import { autorDe, validarDados, type DadosTarefa } from '../../../shared/model';
 import type { Rota } from '../../../server/env';
 import { erro, json, lerJson } from '../../../server/http';
 import { buscarTarefa, incrementarVersao, listarTarefas, versaoAtual } from '../../../server/tarefas';
@@ -14,11 +14,12 @@ export const onRequestGet: Rota = async ({ request, env }) => {
   return json({ versao, mudou: true, tarefas: await listarTarefas(env) });
 };
 
-export const onRequestPost: Rota = async ({ request, env, data }) => {
+export const onRequestPost: Rota = async ({ request, env }) => {
   const corpo = (await lerJson(request)) as Record<string, unknown> | null;
   const r = validarDados(corpo);
   if (!r.ok) return erro(r.erro);
   const d = r.valor as DadosTarefa;
+  const autor = autorDe(corpo?.autor);
   const id = crypto.randomUUID();
   const agora = new Date().toISOString();
 
@@ -27,7 +28,7 @@ export const onRequestPost: Rota = async ({ request, env, data }) => {
       `INSERT INTO tarefas (id, titulo, descricao, responsavel, vencimento, prioridade, status,
          criada_por, criada_em, alterada_em, alterada_por)
        VALUES (?, ?, ?, ?, ?, ?, 'pendente', ?, ?, ?, ?)`,
-    ).bind(id, d.titulo, d.descricao ?? '', d.responsavel, d.vencimento ?? null, d.prioridade, data.usuario, agora, agora, data.usuario),
+    ).bind(id, d.titulo, d.descricao ?? '', d.responsavel, d.vencimento ?? null, d.prioridade, autor ?? '', agora, agora, autor ?? ''),
     incrementarVersao(env),
   ]);
   return json({ tarefa: await buscarTarefa(env, id) }, 201);

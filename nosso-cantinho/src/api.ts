@@ -27,13 +27,13 @@ async function chamar<T>(caminho: string, metodo = 'GET', corpo?: unknown): Prom
 }
 
 export const api = {
-  eu: () => chamar<{ usuario: Usuario }>('/me'),
-  entrar: (usuario: Usuario, senha: string) => chamar<{ usuario: Usuario }>('/login', 'POST', { usuario, senha }),
+  eu: () => chamar<{ ok: true }>('/me'),
+  entrar: (senha: string) => chamar<{ ok: true }>('/login', 'POST', { senha }),
   sair: () => chamar<{ ok: true }>('/logout', 'POST'),
   tarefas: (versao: number | null) =>
     chamar<{ versao: number; mudou: boolean; tarefas?: Tarefa[] }>(versao === null ? '/tasks' : `/tasks?v=${versao}`),
-  criar: (dados: DadosTarefa) => chamar<{ tarefa: Tarefa }>('/tasks', 'POST', dados),
-  alterar: (id: string, campos: Partial<DadosTarefa> & { status?: Status }) =>
+  criar: (dados: DadosTarefa, autor: Usuario) => chamar<{ tarefa: Tarefa }>('/tasks', 'POST', { ...dados, autor }),
+  alterar: (id: string, campos: Partial<DadosTarefa> & { status?: Status; autor?: Usuario | null }) =>
     chamar<{ tarefa: Tarefa }>(`/tasks/${encodeURIComponent(id)}`, 'PATCH', campos),
   excluir: (id: string) => chamar<{ ok: true }>(`/tasks/${encodeURIComponent(id)}`, 'DELETE'),
 };

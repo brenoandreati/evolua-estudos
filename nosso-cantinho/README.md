@@ -8,8 +8,10 @@ poucos segundos.
 
 ## O que tem
 
-- **Entrada individual:** na tela de acesso a pessoa toca em *Roberto* ou *Tamires* e digita a própria senha.
-  O acesso continua salvo no aparelho (por 90 dias) até tocar em **Sair**.
+- **Acesso único da casa:** uma senha só, a mesma para os dois. O acesso continua salvo no aparelho (por 90
+  dias) até tocar em **Sair**.
+- **Nomes só nas tarefas:** ao cadastrar, escolhe-se o responsável e *quem está cadastrando*. Cada aparelho
+  lembra a última escolha, que também aparece como “marcada por” quando uma tarefa é concluída nele.
 - **Três abas:** *Visão geral* (todas as tarefas), *Roberto* e *Tamires* (só as de cada um).
 - **Painel:** total, pendentes, em andamento e concluídas (toque num número para filtrar), um resumo de cada um
   e as **Conquistas do nosso cantinho**: tarefas concluídas na semana (de segunda a domingo) e quantas foram de
@@ -32,8 +34,8 @@ poucos segundos.
 | Banco de dados | Cloudflare D1 (`migrations/`) |
 | Sincronização | Com a tela aberta, o app pergunta a cada 3 s se algo mudou (consulta leve, só um número de versão) e busca de novo ao voltar para o app |
 
-As senhas ficam como **segredos** na Cloudflare, nunca no código. A sessão é um cookie `HttpOnly`, e no banco
-fica só o hash dele. Depois de 10 senhas erradas em 15 minutos, aquele usuário fica bloqueado por 15 minutos.
+A senha fica como **segredo** (`SENHA`) na Cloudflare, nunca no código. A sessão é um cookie `HttpOnly`, e no
+banco fica só o hash dele. Depois de 10 senhas erradas em 15 minutos, o acesso fica bloqueado por 15 minutos.
 
 ## Publicar uma nova versão
 
@@ -45,11 +47,11 @@ npm run publicar
 ```
 
 `npm run publicar` gera o site, embute os arquivos num único `_worker.js` (`worker/index.ts`) e envia esse
-arquivo para o projeto `cantinho-do-casal` da Cloudflare Pages. O banco D1 (`nosso-cantinho`) e as senhas já
+arquivo para o projeto `cantinho-do-casal` da Cloudflare Pages. O banco D1 (`nosso-cantinho`) e a senha já
 estão ligados ao projeto. Se uma tabela nova for criada em `migrations/`, rode antes `npm run db:migrate`.
 
-**Trocar uma senha:** no painel da Cloudflare, abra **Workers e Pages → cantinho-do-casal → Configurações →
-Variáveis e segredos**, edite `SENHA_ROBERTO` ou `SENHA_TAMIRES` e depois rode `npm run publicar`.
+**Trocar a senha:** no painel da Cloudflare, abra **Workers e Pages → cantinho-do-casal → Configurações →
+Variáveis e segredos**, edite `SENHA` e depois rode `npm run publicar`.
 
 ## Publicar do zero (em outra conta)
 
@@ -62,8 +64,7 @@ npx wrangler login                        # abre o navegador para entrar na Clou
 npx wrangler d1 create nosso-cantinho     # copie o "database_id" mostrado para o wrangler.toml
 npm run db:migrate                        # cria as tabelas no banco
 npx wrangler pages project create nosso-cantinho --production-branch main
-npx wrangler pages secret put SENHA_ROBERTO --project-name nosso-cantinho
-npx wrangler pages secret put SENHA_TAMIRES --project-name nosso-cantinho
+npx wrangler pages secret put SENHA --project-name nosso-cantinho
 npm run deploy                            # publica em https://nosso-cantinho.pages.dev
 ```
 
@@ -74,7 +75,7 @@ Para trocar uma senha, rode de novo o `secret put` e depois `npm run deploy`.
 ## Rodar no computador
 
 ```bash
-cp .dev.vars.example .dev.vars   # senhas de teste: roberto123 / tamires123
+cp .dev.vars.example .dev.vars   # senha de teste: casa123
 npm run dev:api                  # site + servidor + banco local em http://127.0.0.1:8789
 npm test                         # testes das regras (datas, atrasos, contagens, conquistas, validação)
 ```

@@ -17,10 +17,10 @@ export interface Tarefa {
   vencimento: string | null; // AAAA-MM-DD
   prioridade: Prioridade;
   status: Status;
-  criadaPor: Usuario;
+  criadaPor: Usuario | null; // quem cadastrou (escolhido no formulário)
   criadaEm: string; // ISO 8601
   alteradaEm: string;
-  alteradaPor: Usuario;
+  alteradaPor: Usuario | null;
   concluidaEm: string | null;
   concluidaPor: Usuario | null;
 }
@@ -39,6 +39,11 @@ export const LIMITE_DESCRICAO = 1000;
 
 export function ehUsuario(v: unknown): v is Usuario {
   return typeof v === 'string' && (USUARIOS as readonly string[]).includes(v);
+}
+
+/** Nome de quem está usando o aparelho (enviado junto das alterações); qualquer outro valor vira null. */
+export function autorDe(v: unknown): Usuario | null {
+  return ehUsuario(v) ? v : null;
 }
 
 export function ehStatus(v: unknown): v is Status {
