@@ -1,5 +1,5 @@
 # Configuração da Cloudflare Pages (site + funções do servidor + banco D1).
-name = "nosso-cantinho"
+name = "cantinho-do-casal"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-10-01"
 

@@ -1,6 +1,6 @@
 # Nosso Cantinho ❤️
 
-No ar em **https://nosso-cantinho-e85.pages.dev**.
+No ar em **https://cantinho-do-casal.pages.dev**.
 
 As tarefas da casa do **Roberto** e da **Tamires** num lugar só, sem precisar ficar trocando mensagem no WhatsApp.
 Funciona no celular e no computador. Os dois veem as mesmas tarefas, e o que um muda aparece para o outro em
@@ -45,10 +45,10 @@ npm run publicar
 ```
 
 `npm run publicar` gera o site, embute os arquivos num único `_worker.js` (`worker/index.ts`) e envia esse
-arquivo para o projeto `nosso-cantinho` da Cloudflare Pages. O banco D1 (`nosso-cantinho`) e as senhas já
+arquivo para o projeto `cantinho-do-casal` da Cloudflare Pages. O banco D1 (`nosso-cantinho`) e as senhas já
 estão ligados ao projeto. Se uma tabela nova for criada em `migrations/`, rode antes `npm run db:migrate`.
 
-**Trocar uma senha:** no painel da Cloudflare, abra **Workers e Pages → nosso-cantinho → Configurações →
+**Trocar uma senha:** no painel da Cloudflare, abra **Workers e Pages → cantinho-do-casal → Configurações →
 Variáveis e segredos**, edite `SENHA_ROBERTO` ou `SENHA_TAMIRES` e depois rode `npm run publicar`.
 
 ## Publicar do zero (em outra conta)

@@ -11,11 +11,11 @@ form.set('manifest', '{}');
 form.set('branch', 'main');
 form.set('_worker.js', new Blob([readFileSync('.publicar/_worker.js')], { type: 'application/javascript+module' }), '_worker.js');
 
-const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${conta}/pages/projects/nosso-cantinho/deployments`, {
+const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${conta}/pages/projects/cantinho-do-casal/deployments`, {
   method: 'POST',
   headers: { Authorization: `Bearer ${token}` },
   body: form,
 });
 const j = await r.json();
 if (!j.success) throw new Error(JSON.stringify(j.errors));
-console.log('Publicado:', j.result.url, '→ https://nosso-cantinho-e85.pages.dev');
+console.log('Publicado:', j.result.url, '→ https://cantinho-do-casal.pages.dev');
